@@ -65,7 +65,7 @@ jobs:
 
             tmpdir="$(mktemp -d)"
             cp "${src}" "${tmpdir}/${BINARY}"
-            tar -C "${tmpdir}" -czf "${archive}" "${BINARY}"
+            tar --owner=0 --group=0 --numeric-owner -C "${tmpdir}" -czf "${archive}" "${BINARY}"
             rm -rf "${tmpdir}"
 
             sha="$(sha256sum "${archive}" | awk '{print $1}')"
